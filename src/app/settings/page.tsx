@@ -848,24 +848,24 @@ export default function SettingsPage() {
 
             {/* TAB: BANK DETAILS */}
             <TabsContent value="bank" keepMounted className="space-y-6">
-              <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+              <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
                 {/* Local African Account */}
                 <Card className="border border-emerald-100 shadow-sm">
-                  <CardHeader className="bg-emerald-50/50 p-4">
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <CardTitle className="text-base text-emerald-800 flex items-center gap-1.5">
-                        <Landmark className="h-4 w-4 shrink-0 text-emerald-600" />
+                  <CardHeader className="bg-emerald-50/50 pb-4">
+                    <div className="flex items-center justify-between">
+                      <CardTitle className="text-emerald-800 flex items-center gap-2">
+                        <Landmark className="h-5 w-5 text-emerald-600" />
                         African Account
                       </CardTitle>
-                      <span className="inline-flex items-center rounded-full bg-emerald-100 px-2 py-0.5 text-[11px] font-medium text-emerald-700 whitespace-nowrap">
-                        Local
+                      <span className="inline-flex items-center rounded-full bg-emerald-100 px-2 py-1 text-xs font-medium text-emerald-700">
+                        Local Currency
                       </span>
                     </div>
-                    <CardDescription className="text-xs">
+                    <CardDescription>
                       Default bank details for GHS and other African transfers.
                     </CardDescription>
                   </CardHeader>
-                  <CardContent className="space-y-4 p-4 pt-4">
+                  <CardContent className="space-y-4 pt-5">
                     <FormField
                       control={form.control}
                       name="bankAccountName"
@@ -913,21 +913,21 @@ export default function SettingsPage() {
 
                 {/* USD Account */}
                 <Card className="border border-blue-100 shadow-sm">
-                  <CardHeader className="bg-blue-50/50 p-4">
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <CardTitle className="text-base text-blue-800 flex items-center gap-1.5">
-                        <Coins className="h-4 w-4 shrink-0 text-blue-600" />
+                  <CardHeader className="bg-blue-50/50 pb-4">
+                    <div className="flex items-center justify-between">
+                      <CardTitle className="text-blue-800 flex items-center gap-2">
+                        <Coins className="h-5 w-5 text-blue-600" />
                         USD Account (Accrue)
                       </CardTitle>
-                      <span className="inline-flex items-center rounded-full bg-blue-100 px-2 py-0.5 text-[11px] font-medium text-blue-700 whitespace-nowrap">
-                        USD
+                      <span className="inline-flex items-center rounded-full bg-blue-100 px-2 py-1 text-xs font-medium text-blue-700">
+                        USD Currency
                       </span>
                     </div>
-                    <CardDescription className="text-xs">
+                    <CardDescription>
                       USD account details for international sponsors outside Africa.
                     </CardDescription>
                   </CardHeader>
-                  <CardContent className="space-y-4 p-4 pt-4">
+                  <CardContent className="space-y-4 pt-5">
                     <FormField
                       control={form.control}
                       name="usdBankAccountName"
@@ -1001,21 +1001,21 @@ export default function SettingsPage() {
 
                 {/* EUR Account */}
                 <Card className="border border-purple-100 shadow-sm">
-                  <CardHeader className="bg-purple-50/50 p-4">
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <CardTitle className="text-base text-purple-800 flex items-center gap-1.5">
-                        <Globe className="h-4 w-4 shrink-0 text-purple-600" />
+                  <CardHeader className="bg-purple-50/50 pb-4">
+                    <div className="flex items-center justify-between">
+                      <CardTitle className="text-purple-800 flex items-center gap-2">
+                        <Globe className="h-5 w-5 text-purple-600" />
                         EUR Account (Accrue)
                       </CardTitle>
-                      <span className="inline-flex items-center rounded-full bg-purple-100 px-2 py-0.5 text-[11px] font-medium text-purple-700 whitespace-nowrap">
-                        EUR
+                      <span className="inline-flex items-center rounded-full bg-purple-100 px-2 py-1 text-xs font-medium text-purple-700">
+                        EUR Currency
                       </span>
                     </div>
-                    <CardDescription className="text-xs">
+                    <CardDescription>
                       EUR account details for international sponsors outside Africa.
                     </CardDescription>
                   </CardHeader>
-                  <CardContent className="space-y-4 p-4 pt-4">
+                  <CardContent className="space-y-4 pt-5">
                     <FormField
                       control={form.control}
                       name="eurBankAccountName"
@@ -1076,21 +1076,21 @@ export default function SettingsPage() {
 
                 {/* GBP (Pound) Account */}
                 <Card className="border border-amber-100 shadow-sm">
-                  <CardHeader className="bg-amber-50/50 p-4">
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <CardTitle className="text-base text-amber-800 flex items-center gap-1.5">
-                        <PoundSterling className="h-4 w-4 shrink-0 text-amber-600" />
+                  <CardHeader className="bg-amber-50/50 pb-4">
+                    <div className="flex items-center justify-between">
+                      <CardTitle className="text-amber-800 flex items-center gap-2">
+                        <PoundSterling className="h-5 w-5 text-amber-600" />
                         GBP Account (Pound)
                       </CardTitle>
-                      <span className="inline-flex items-center rounded-full bg-amber-100 px-2 py-0.5 text-[11px] font-medium text-amber-700 whitespace-nowrap">
-                        GBP
+                      <span className="inline-flex items-center rounded-full bg-amber-100 px-2 py-1 text-xs font-medium text-amber-700">
+                        GBP Currency
                       </span>
                     </div>
-                    <CardDescription className="text-xs">
+                    <CardDescription>
                       Pound sterling account details for UK and international GBP transfers.
                     </CardDescription>
                   </CardHeader>
-                  <CardContent className="space-y-4 p-4 pt-4">
+                  <CardContent className="space-y-4 pt-5">
                     <FormField
                       control={form.control}
                       name="gbpBankAccountName"
