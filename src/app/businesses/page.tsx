@@ -168,17 +168,17 @@ export default function BusinessesPage() {
     <div className="space-y-6">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight text-zinc-900">Alumni Businesses</h1>
+          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-900">Alumni Businesses</h1>
           <p className="mt-1 text-sm text-zinc-500">
             Manage the listing of businesses built by WIA alumni displayed on the main landing page and subpages.
           </p>
         </div>
-        <Button onClick={() => handleOpen()} className="flex items-center gap-2 w-fit">
+        <Button onClick={() => handleOpen()} className="flex items-center gap-2 w-full sm:w-fit">
           <Plus className="h-4 w-4" /> Add Business
         </Button>
       </div>
 
-      <div className="rounded-md border border-zinc-200 bg-white">
+      <div className="overflow-hidden rounded-md border border-zinc-200 bg-white">
         <Table>
           <TableHeader>
             <TableRow>

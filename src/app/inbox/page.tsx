@@ -149,21 +149,21 @@ export default function InboxPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-3xl font-bold tracking-tight text-zinc-900">Inbox</h1>
+        <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-900">Inbox</h1>
         <p className="mt-1 text-sm text-zinc-500">
           Review program applications and partnership requests.
         </p>
       </div>
 
       <Tabs defaultValue="applications" className="w-full">
-        <TabsList className="mb-4">
-          <TabsTrigger value="applications">Program Applications ({applications.length})</TabsTrigger>
-          <TabsTrigger value="partnerships">Partnerships ({partnerships.length})</TabsTrigger>
-          <TabsTrigger value="sponsorships">Sponsorships ({sponsorships.length})</TabsTrigger>
+        <TabsList className="mb-4 flex h-auto w-full flex-wrap gap-1 sm:inline-flex sm:h-9 sm:w-fit">
+          <TabsTrigger value="applications" className="py-1.5 sm:py-0.5">Program Applications ({applications.length})</TabsTrigger>
+          <TabsTrigger value="partnerships" className="py-1.5 sm:py-0.5">Partnerships ({partnerships.length})</TabsTrigger>
+          <TabsTrigger value="sponsorships" className="py-1.5 sm:py-0.5">Sponsorships ({sponsorships.length})</TabsTrigger>
         </TabsList>
 
         <TabsContent value="applications">
-          <div className="rounded-md border border-zinc-200 bg-white shadow-sm">
+          <div className="overflow-hidden rounded-md border border-zinc-200 bg-white shadow-sm">
             <Table>
               <TableHeader>
                 <TableRow>
@@ -215,7 +215,7 @@ export default function InboxPage() {
         </TabsContent>
 
         <TabsContent value="partnerships">
-          <div className="rounded-md border border-zinc-200 bg-white shadow-sm">
+          <div className="overflow-hidden rounded-md border border-zinc-200 bg-white shadow-sm">
             <Table>
               <TableHeader>
                 <TableRow>
@@ -259,7 +259,7 @@ export default function InboxPage() {
         </TabsContent>
 
         <TabsContent value="sponsorships">
-          <div className="rounded-md border border-zinc-200 bg-white shadow-sm">
+          <div className="overflow-hidden rounded-md border border-zinc-200 bg-white shadow-sm">
             <Table>
               <TableHeader>
                 <TableRow>
@@ -315,14 +315,14 @@ export default function InboxPage() {
 
       {/* Application Details Sheet */}
       <Sheet open={!!selectedApp} onOpenChange={(isOpen) => !isOpen && setSelectedApp(null)}>
-        <SheetContent className="sm:max-w-xl overflow-y-auto h-full p-8 pb-12">
-          <SheetHeader>
+        <SheetContent className="data-[side=right]:w-full data-[side=right]:sm:max-w-xl overflow-y-auto h-full p-5 sm:p-8 pb-12">
+          <SheetHeader className="p-0 pr-8">
             <SheetTitle>Application Details</SheetTitle>
             <SheetDescription>Full breakdown of this student&apos;s application.</SheetDescription>
           </SheetHeader>
           {selectedApp && (
             <div className="mt-6 space-y-6">
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <h3 className="text-xs font-medium text-zinc-500 uppercase tracking-wider">Applicant Name</h3>
                   <p className="mt-1 text-base text-zinc-900 font-semibold">{selectedApp.fullName}</p>
@@ -333,16 +333,16 @@ export default function InboxPage() {
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 gap-4 border-t pt-4">
-                <div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 border-t pt-4">
+                <div className="min-w-0">
                   <h3 className="text-xs font-medium text-zinc-500 uppercase tracking-wider">Email Address</h3>
-                  <a href={`mailto:${selectedApp.email}`} className="mt-1 text-sm text-blue-600 hover:underline flex items-center gap-1.5">
+                  <a href={`mailto:${selectedApp.email}`} className="mt-1 text-sm text-blue-600 hover:underline flex items-center gap-1.5 break-all">
                     <Mail className="h-4 w-4 shrink-0" /> {selectedApp.email}
                   </a>
                 </div>
-                <div>
+                <div className="min-w-0">
                   <h3 className="text-xs font-medium text-zinc-500 uppercase tracking-wider">Phone Number</h3>
-                  <a href={`tel:${selectedApp.phone}`} className="mt-1 text-sm text-blue-600 hover:underline flex items-center gap-1.5">
+                  <a href={`tel:${selectedApp.phone}`} className="mt-1 text-sm text-blue-600 hover:underline flex items-center gap-1.5 break-all">
                     <Phone className="h-4 w-4 shrink-0" /> {selectedApp.phone}
                   </a>
                 </div>
@@ -388,7 +388,7 @@ export default function InboxPage() {
 
               <div className="bg-zinc-50 p-4 rounded-md border border-zinc-200">
                 <h3 className="text-sm font-medium text-zinc-900 mb-2">Payment Info</h3>
-                <div className="grid grid-cols-2 gap-4 text-sm">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
                   <div>
                     <span className="text-zinc-500 block text-xs uppercase">Amount</span>
                     <span className="font-semibold text-zinc-900">
@@ -403,9 +403,9 @@ export default function InboxPage() {
                     <span className="font-medium capitalize text-zinc-900">{selectedApp.paymentStatus}</span>
                   </div>
                   {selectedApp.paymentReference && (
-                    <div className="col-span-2">
+                    <div className="sm:col-span-2">
                       <span className="text-zinc-500 block text-xs uppercase">Paystack Ref</span>
-                      <span className="font-mono text-xs text-zinc-800">{selectedApp.paymentReference}</span>
+                      <span className="font-mono text-xs text-zinc-800 break-all">{selectedApp.paymentReference}</span>
                     </div>
                   )}
                 </div>
@@ -442,8 +442,8 @@ export default function InboxPage() {
 
       {/* Partnership Details Sheet */}
       <Sheet open={!!selectedPart} onOpenChange={(isOpen) => !isOpen && setSelectedPart(null)}>
-        <SheetContent className="sm:max-w-xl overflow-y-auto h-full p-8 pb-12">
-          <SheetHeader>
+        <SheetContent className="data-[side=right]:w-full data-[side=right]:sm:max-w-xl overflow-y-auto h-full p-5 sm:p-8 pb-12">
+          <SheetHeader className="p-0 pr-8">
             <SheetTitle>Partnership Request</SheetTitle>
             <SheetDescription>Review details from this potential partner.</SheetDescription>
           </SheetHeader>
@@ -459,8 +459,8 @@ export default function InboxPage() {
               </div>
               <div>
                 <h3 className="text-sm font-medium text-zinc-500">Email Address</h3>
-                <a href={`mailto:${selectedPart.email}`} className="mt-1 text-base text-blue-600 hover:underline flex items-center gap-1.5">
-                  <Mail className="h-4 w-4" /> {selectedPart.email}
+                <a href={`mailto:${selectedPart.email}`} className="mt-1 text-base text-blue-600 hover:underline flex items-center gap-1.5 break-all">
+                  <Mail className="h-4 w-4 shrink-0" /> {selectedPart.email}
                 </a>
               </div>
               <div>
@@ -500,8 +500,8 @@ export default function InboxPage() {
 
       {/* Sponsorship Details Sheet */}
       <Sheet open={!!selectedSponsorship} onOpenChange={(isOpen) => !isOpen && setSelectedSponsorship(null)}>
-        <SheetContent className="sm:max-w-xl overflow-y-auto h-full p-8 pb-12">
-          <SheetHeader>
+        <SheetContent className="data-[side=right]:w-full data-[side=right]:sm:max-w-xl overflow-y-auto h-full p-5 sm:p-8 pb-12">
+          <SheetHeader className="p-0 pr-8">
             <SheetTitle>Sponsorship Details</SheetTitle>
             <SheetDescription>Review this sponsorship contribution.</SheetDescription>
           </SheetHeader>
@@ -517,8 +517,8 @@ export default function InboxPage() {
               </div>
               <div>
                 <h3 className="text-sm font-medium text-zinc-500">Email Address</h3>
-                <a href={`mailto:${selectedSponsorship.email}`} className="mt-1 text-base text-blue-600 hover:underline flex items-center gap-1.5">
-                  <Mail className="h-4 w-4" /> {selectedSponsorship.email}
+                <a href={`mailto:${selectedSponsorship.email}`} className="mt-1 text-base text-blue-600 hover:underline flex items-center gap-1.5 break-all">
+                  <Mail className="h-4 w-4 shrink-0" /> {selectedSponsorship.email}
                 </a>
               </div>
               <div>

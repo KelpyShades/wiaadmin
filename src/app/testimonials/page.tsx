@@ -179,21 +179,21 @@ export default function TestimonialsPage() {
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight text-zinc-900">
+          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-900">
             Testimonials
           </h1>
           <p className="mt-1 text-sm text-zinc-500">
             Manage student success stories, reviews, and video testimonials.
           </p>
         </div>
-        <Button onClick={openAddSheet}>
+        <Button onClick={openAddSheet} className="w-full sm:w-fit">
           <Plus className="mr-2 h-4 w-4" /> Add Testimonial
         </Button>
       </div>
 
-      <div className="rounded-md border border-zinc-200 bg-white shadow-sm">
+      <div className="overflow-hidden rounded-md border border-zinc-200 bg-white shadow-sm">
         <Table>
           <TableHeader>
             <TableRow>
@@ -313,7 +313,7 @@ export default function TestimonialsPage() {
                 )}
               />
 
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <FormField
                   control={form.control}
                   name="name"

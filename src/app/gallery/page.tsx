@@ -129,14 +129,14 @@ export default function GalleryPage() {
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight text-zinc-900">Gallery</h1>
+          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-900">Gallery</h1>
           <p className="mt-1 text-sm text-zinc-500">
             Upload photos, videos, and awards to display on the main website.
           </p>
         </div>
-        <Button onClick={openAddSheet}>
+        <Button onClick={openAddSheet} className="w-full sm:w-fit">
           <Plus className="mr-2 h-4 w-4" /> Upload Media
         </Button>
       </div>
@@ -147,9 +147,9 @@ export default function GalleryPage() {
           <p>Your gallery is empty.</p>
         </div>
       ) : (
-        <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
+        <div className="grid grid-cols-2 gap-3 sm:gap-4 sm:grid-cols-3 lg:grid-cols-4">
           {gallery.map((item) => (
-            <Card key={item._id} className="overflow-hidden group relative border-zinc-200 shadow-sm">
+            <Card key={item._id} className="overflow-hidden group relative border-zinc-200 shadow-sm pt-0">
               <div className="aspect-square bg-zinc-100 relative">
                 {item.type === "video" ? (
                   <div className="flex h-full w-full items-center justify-center bg-zinc-200">
@@ -172,15 +172,15 @@ export default function GalleryPage() {
                   )}
                 </div>
 
-                <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-                  <Button 
-                    variant="destructive" 
-                    size="icon"
-                    onClick={() => handleDelete(item._id)}
-                  >
-                    <Trash2 className="h-4 w-4" />
-                  </Button>
-                </div>
+                <Button
+                  variant="destructive"
+                  size="icon"
+                  className="absolute top-2 right-2 h-8 w-8 opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity shadow-sm"
+                  aria-label={`Delete ${item.caption}`}
+                  onClick={() => handleDelete(item._id)}
+                >
+                  <Trash2 className="h-4 w-4" />
+                </Button>
               </div>
               <CardContent className="p-3">
                 <p className="truncate text-sm font-medium text-zinc-900">{item.caption}</p>

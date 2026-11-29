@@ -70,14 +70,14 @@ function LoginForm() {
 
   if (hasAdmins === undefined) {
     return (
-      <div className="flex h-screen w-full items-center justify-center bg-zinc-50">
+      <div className="flex min-h-dvh w-full items-center justify-center bg-zinc-50 p-4">
         <Loader2 className="h-8 w-8 animate-spin text-zinc-400" />
       </div>
     );
   }
 
   return (
-    <div className="flex h-screen w-full items-center justify-center bg-zinc-50">
+    <div className="flex min-h-dvh w-full items-center justify-center bg-zinc-50 p-4">
       <Card className="w-full max-w-sm border-zinc-200 shadow-sm">
         <CardHeader className="space-y-1 text-center">
           <CardTitle className="text-2xl font-semibold tracking-tight">

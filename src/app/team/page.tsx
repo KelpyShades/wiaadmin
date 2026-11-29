@@ -75,7 +75,7 @@ export default function TeamPage() {
     isOpen: false,
     title: "",
     description: "",
-    onConfirm: () => {},
+    onConfirm: () => { },
   });
 
   const handleGenerate = async (e: React.FormEvent) => {
@@ -138,13 +138,13 @@ export default function TeamPage() {
   return (
     <div className="space-y-8">
       <div>
-        <h2 className="text-2xl font-bold tracking-tight">Team Management</h2>
-        <p className="text-muted-foreground">
+        <h2 className="text-2xl sm:text-3xl font-bold tracking-tight">Team Management</h2>
+        <p className="text-sm text-muted-foreground">
           Manage admin access and generate invite links for new team members.
         </p>
       </div>
 
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <h3 className="text-xl font-semibold">Active Admins</h3>
         <Button onClick={() => setIsOpen(true)}>Generate Invite</Button>
         <Dialog open={isOpen} onOpenChange={handleOpenChange}>
@@ -206,7 +206,7 @@ export default function TeamPage() {
         </Dialog>
       </div>
 
-      <div className="rounded-md border bg-white">
+      <div className="overflow-hidden rounded-md border bg-white">
         <Table>
           <TableHeader>
             <TableRow>
@@ -236,9 +236,9 @@ export default function TeamPage() {
                     {admin.createdAt ? format(new Date(admin.createdAt), "PPP") : "N/A"}
                   </TableCell>
                   <TableCell>
-                    <Button 
-                      variant="ghost" 
-                      size="sm" 
+                    <Button
+                      variant="ghost"
+                      size="sm"
                       className="text-red-600 hover:text-red-700 hover:bg-red-50"
                       onClick={() => handleRemoveAdmin(admin.roleId)}
                     >
@@ -255,7 +255,7 @@ export default function TeamPage() {
 
       <div className="pt-8">
         <h3 className="text-xl font-semibold mb-4">Recent Invites</h3>
-        <div className="rounded-md border bg-white">
+        <div className="overflow-hidden rounded-md border bg-white">
           <Table>
             <TableHeader>
               <TableRow>
@@ -304,9 +304,9 @@ export default function TeamPage() {
                       </TableCell>
                       <TableCell>
                         {!invite.used && !isExpired && (
-                          <Button 
-                            variant="ghost" 
-                            size="sm" 
+                          <Button
+                            variant="ghost"
+                            size="sm"
                             className="text-red-600 hover:text-red-700 hover:bg-red-50"
                             onClick={() => handleRevokeInvite(invite._id)}
                           >
@@ -323,9 +323,9 @@ export default function TeamPage() {
           </Table>
         </div>
       </div>
-      
-      <ConfirmDialog 
-        open={confirmState.isOpen} 
+
+      <ConfirmDialog
+        open={confirmState.isOpen}
         onOpenChange={(open) => setConfirmState(prev => ({ ...prev, isOpen: open }))}
         title={confirmState.title}
         description={confirmState.description}

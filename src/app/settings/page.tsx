@@ -261,7 +261,7 @@ export default function SettingsPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-3xl font-bold tracking-tight text-zinc-900">
+        <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-900">
           Global Settings
         </h1>
         <p className="mt-1 text-sm text-zinc-500">
@@ -272,17 +272,17 @@ export default function SettingsPage() {
       <Form {...form}>
         <form onSubmit={form.handleSubmit(onSubmit, onInvalid)} className="space-y-6">
           <Tabs defaultValue="hero" className="w-full">
-            <TabsList className="mb-4">
-              <TabsTrigger value="hero" className="flex items-center gap-2">
+            <TabsList className="mb-4 grid h-auto w-full grid-cols-2 gap-1 sm:inline-flex sm:h-9 sm:w-fit">
+              <TabsTrigger value="hero" className="flex items-center justify-center gap-2 py-1.5 sm:py-0.5">
                 <Sliders className="h-4 w-4" /> Hero & Quote
               </TabsTrigger>
-              <TabsTrigger value="cohort" className="flex items-center gap-2">
+              <TabsTrigger value="cohort" className="flex items-center justify-center gap-2 py-1.5 sm:py-0.5">
                 <Calendar className="h-4 w-4" /> Cohort & Stats
               </TabsTrigger>
-              <TabsTrigger value="pricing" className="flex items-center gap-2">
+              <TabsTrigger value="pricing" className="flex items-center justify-center gap-2 py-1.5 sm:py-0.5">
                 <DollarSign className="h-4 w-4" /> Pricing & Tiers
               </TabsTrigger>
-              <TabsTrigger value="bank" className="flex items-center gap-2">
+              <TabsTrigger value="bank" className="flex items-center justify-center gap-2 py-1.5 sm:py-0.5">
                 <Landmark className="h-4 w-4" /> Bank Details
               </TabsTrigger>
             </TabsList>
@@ -484,7 +484,7 @@ export default function SettingsPage() {
                     </CardDescription>
                   </CardHeader>
                   <CardContent className="space-y-4">
-                    <div className="grid grid-cols-2 gap-4">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <FormField
                         control={form.control}
                         name="stat1Value"
@@ -512,7 +512,7 @@ export default function SettingsPage() {
                         )}
                       />
                     </div>
-                    <div className="grid grid-cols-2 gap-4">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <FormField
                         control={form.control}
                         name="stat2Value"
@@ -540,7 +540,7 @@ export default function SettingsPage() {
                         )}
                       />
                     </div>
-                    <div className="grid grid-cols-2 gap-4">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <FormField
                         control={form.control}
                         name="stat3Value"
@@ -588,7 +588,7 @@ export default function SettingsPage() {
                     </CardDescription>
                   </CardHeader>
                   <CardContent className="space-y-4">
-                    <div className="grid grid-cols-2 gap-4">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <FormField
                         control={form.control}
                         name="foundationTotal"
@@ -634,7 +634,7 @@ export default function SettingsPage() {
                         Installment Schedule
                       </h4>
 
-                      <div className="grid grid-cols-2 gap-4">
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <FormField
                           control={form.control}
                           name="foundationInstallment1Month"
@@ -669,7 +669,7 @@ export default function SettingsPage() {
                         />
                       </div>
 
-                      <div className="grid grid-cols-2 gap-4">
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <FormField
                           control={form.control}
                           name="foundationInstallment2Month"
@@ -722,7 +722,7 @@ export default function SettingsPage() {
                     </CardDescription>
                   </CardHeader>
                   <CardContent className="space-y-4">
-                    <div className="grid grid-cols-2 gap-4">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <FormField
                         control={form.control}
                         name="fullExpTotal"
@@ -768,7 +768,7 @@ export default function SettingsPage() {
                         Installment Schedule
                       </h4>
 
-                      <div className="grid grid-cols-2 gap-4">
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <FormField
                           control={form.control}
                           name="fullExpInstallment1Month"
@@ -803,7 +803,7 @@ export default function SettingsPage() {
                         />
                       </div>
 
-                      <div className="grid grid-cols-2 gap-4">
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <FormField
                           control={form.control}
                           name="fullExpInstallment2Month"

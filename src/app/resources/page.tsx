@@ -182,19 +182,19 @@ export default function ResourcesPage() {
     <div className="space-y-6">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight text-zinc-900">Curated Resources</h1>
+          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-900">Curated Resources</h1>
           <p className="mt-1 text-sm text-zinc-500">
             Configure reading materials, podcasts, videos, and guides for the growth of your cohort candidates.
           </p>
         </div>
-        <Button onClick={() => setIsCategoryOpen(true)} className="flex items-center gap-2 w-fit">
+        <Button onClick={() => setIsCategoryOpen(true)} className="flex items-center gap-2 w-full sm:w-fit">
           <Plus className="h-4 w-4" /> Add Category
         </Button>
       </div>
 
       <div className="grid gap-6 md:grid-cols-2">
         {data.length === 0 ? (
-          <div className="col-span-full border border-dashed rounded-lg p-12 text-center text-zinc-500 bg-white">
+          <div className="col-span-full border border-dashed rounded-lg p-8 sm:p-12 text-center text-zinc-500 bg-white">
             No resource categories found. Create a category to start organizing resources!
           </div>
         ) : (
@@ -202,13 +202,13 @@ export default function ResourcesPage() {
             const Icon = ICON_MAP[cat.iconType] || HelpCircle;
             return (
               <Card key={cat._id} className="flex flex-col justify-between">
-                <CardHeader className="flex flex-row items-start justify-between pb-4 border-b border-zinc-100">
-                  <div className="flex items-center gap-3">
-                    <div className="p-2 bg-plum/10 text-plum rounded-lg">
+                <CardHeader className="flex flex-row items-start justify-between gap-2 pb-4 border-b border-zinc-100">
+                  <div className="flex items-center gap-3 min-w-0">
+                    <div className="p-2 bg-plum/10 text-plum rounded-lg shrink-0">
                       <Icon className="h-5 w-5" />
                     </div>
-                    <div>
-                      <CardTitle className="text-lg font-bold text-zinc-900">{cat.title}</CardTitle>
+                    <div className="min-w-0">
+                      <CardTitle className="text-lg font-bold text-zinc-900 break-words">{cat.title}</CardTitle>
                       <CardDescription className="text-xs text-zinc-500">
                         {cat.items?.length || 0} resource items
                       </CardDescription>
@@ -217,7 +217,7 @@ export default function ResourcesPage() {
                   <Button
                     variant="ghost"
                     size="icon"
-                    className="text-red-500 hover:text-red-600 hover:bg-red-50 h-8 w-8"
+                    className="text-red-500 hover:text-red-600 hover:bg-red-50 h-8 w-8 shrink-0"
                     onClick={() => setConfirmCatState({ isOpen: true, catId: cat._id })}
                   >
                     <Trash2 className="h-4 w-4" />
@@ -231,11 +231,11 @@ export default function ResourcesPage() {
                       </li>
                     ) : (
                       cat.items.map((item) => (
-                        <li key={item._id} className="flex items-start justify-between gap-4 p-2.5 rounded-lg border border-zinc-100 bg-zinc-50/50 hover:bg-zinc-50 transition-colors">
-                          <div className="space-y-1">
-                            <span className="text-sm font-semibold text-zinc-900 block">{item.title}</span>
+                        <li key={item._id} className="flex items-start justify-between gap-3 p-2.5 rounded-lg border border-zinc-100 bg-zinc-50/50 hover:bg-zinc-50 transition-colors">
+                          <div className="min-w-0 flex-1 space-y-1">
+                            <span className="text-sm font-semibold text-zinc-900 block break-words">{item.title}</span>
                             {item.description && (
-                              <p className="text-xs text-zinc-500 leading-normal max-w-xs">{item.description}</p>
+                              <p className="text-xs text-zinc-500 leading-normal break-words">{item.description}</p>
                             )}
                             {item.url && (
                               <a
