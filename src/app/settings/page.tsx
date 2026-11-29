@@ -848,7 +848,7 @@ export default function SettingsPage() {
 
             {/* TAB: BANK DETAILS */}
             <TabsContent value="bank" keepMounted className="space-y-6">
-              <div className="flex flex-col gap-6 max-w-xl">
+              <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
                 {/* Local African Account */}
                 <Card className="border border-emerald-100 shadow-sm">
                   <CardHeader className="bg-emerald-50/50 pb-4">
